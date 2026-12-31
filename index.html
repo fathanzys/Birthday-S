@@ -83,7 +83,7 @@ h1,h2,h3,.serif{
 .hand{font-family:Caveat,"Bradley Hand",cursive;font-weight:500}
 [hidden]{display:none!important}
 button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
-:focus-visible{outline:2.5px solid var(--rose);outline-offset:4px}
+:focus-visible{outline:2.5px solid var(--olive);outline-offset:4px}
 
 /* Shared tactile buttons */
 .btn{
@@ -350,6 +350,13 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   transform:translateY(6px) scale(.97);
   transition:opacity .38s ease, transform .38s cubic-bezier(.19,1,.22,1);
 }
+.cover-page.opening .kick,
+.cover-page.opening h1,
+.cover-page.opening .dedication,
+.cover-page.opening .date{
+  opacity:.42;
+  transition:opacity .65s .3s ease;
+}
 @keyframes rise{to{opacity:1;transform:none}}
 @keyframes gentleSway{
   from{transform:rotate(-1.1deg) translateY(0)}
@@ -465,7 +472,11 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 .letter-sheet{
   position:relative;
   margin:28px 0 0;
-  padding:22px 0 6px 20px;
+  padding:22px 20px 18px 22px;
+  background:rgba(255,253,248,.6);
+  border:1px solid rgba(221,212,194,.48);
+  border-left:0;
+  border-radius:0 10px 10px 0;
   font-family:"Cormorant Garamond",Georgia,serif;
   font-size:1.3rem;
   line-height:1.6;
@@ -478,9 +489,9 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   content:"";
   position:absolute;
   left:0;
-  top:22px;
-  bottom:6px;
-  width:1.5px;
+  top:0;
+  bottom:0;
+  width:2px;
   background:var(--edge);
   transform-origin:top center;
   transform:scaleY(0);
@@ -505,6 +516,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   display:flex;
   align-items:center;
   justify-content:space-between;
+  flex-wrap:wrap;
   gap:12px;
   margin-top:26px;
 }
@@ -577,7 +589,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:clamp(3px,1.4vw,6px);
   margin:0 0 18px;
 }
 .wpill{
@@ -593,8 +605,8 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   position:relative;
 }
 .wpill span{
-  width:30px;
-  height:30px;
+  width:clamp(26px,7.6vw,30px);
+  height:clamp(26px,7.6vw,30px);
   border-radius:50%;
   border:1px solid var(--edge);
   background:var(--cotton);
@@ -889,10 +901,14 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 .finale .small-line{margin:0;color:var(--olive-muted);font-size:.95rem}
 .finale .sig{font-size:2rem;line-height:1.2;color:var(--olive);margin:22px 0 0}
 .finale .reset-wrap{margin-top:24px}
+.finale.active .cap{animation:rise .7s .45s cubic-bezier(.19,1,.22,1) both}
+.finale.active .closing-divider{animation:rise .6s .6s cubic-bezier(.19,1,.22,1) both}
+.finale.active h2,.finale.active .lead-line,.finale.active .small-line{animation:rise .7s .68s cubic-bezier(.19,1,.22,1) both}
+.finale.active .sig{animation:rise .7s .8s cubic-bezier(.19,1,.22,1) both}
 
 @media (max-width:400px){
   .deck-card{padding:24px 18px 20px}
-  .letter-sheet{padding-left:16px;font-size:1.22rem}
+  .letter-sheet{padding:18px 16px 16px 18px;font-size:1.22rem}
 }
 
 /* Gentle reveal for Continue button on letter page */
@@ -924,7 +940,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 
 @media (prefers-reduced-motion:reduce){
   .page,.cover-page .btn,.env-btn,.env-slip-svg,.env-flap-wrap,.env-seal,.paperwrap,.letter-sheet,.letter-sheet::before,.deck-card,.deck-card::before,.amin,.manifest-fill,.bq-img,.bq-bob,.bq-halo,.bq-sprig,.cover-lily .tep,.cover-lily .stamens,.ch-pip,#letter-actions{transition:none!important}
-  .cover-page .kick,.cover-lily,.cover-stem,.cover-leaf-l,.cover-leaf-r,.cover-page h1,.cover-page .date,.cover-page .btn,.mote,.bq-mote,.paperwrap.open .letter-sheet p,.amin.pulse::after,.manifest-track.done::after,#to-bouquet,.bq-stage.bloom .bq-bob,.bq-stage.bloom .bq-sprig-l,.bq-stage.bloom .bq-sprig-r{animation:none!important}
+  .cover-page .kick,.cover-lily,.cover-stem,.cover-leaf-l,.cover-leaf-r,.cover-page h1,.cover-page .dedication,.cover-page .date,.cover-page .btn,.mote,.bq-mote,.paperwrap.open .letter-sheet p,.amin.pulse::after,.manifest-track.done::after,#to-bouquet,.bq-stage.bloom .bq-bob,.bq-stage.tapped .bq-bob,.bq-stage.bloom .bq-sprig-l,.bq-stage.bloom .bq-sprig-r,.finale.active .cap,.finale.active .closing-divider,.finale.active h2,.finale.active .lead-line,.finale.active .small-line,.finale.active .sig{animation:none!important}
   .cover-page .kick,.cover-lily,.cover-leaf-l,.cover-leaf-r,.cover-page h1,.cover-page .dedication,.cover-page .date,.cover-page .btn,.paperwrap.open .letter-sheet,.paperwrap.open .letter-sheet p,#letter-actions.ready,.bq-stage.bloom .bq-img,.bq-stage.bloom .bq-halo,.bq-stage.bloom .bq-sprig-l,.bq-stage.bloom .bq-sprig-r{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important}
   .cover-stem{stroke-dashoffset:0!important}
   .paperwrap.open .letter-sheet::before{transform:scaleY(1)!important}
@@ -1068,9 +1084,9 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
       <h2 id="t-wish" tabindex="-1">A few wishes for you</h2>
     </div>
 
-    <div class="manifest-bar" aria-live="polite">
+    <div class="manifest-bar">
       <div class="manifest-head">
-        <p class="manifest-text" id="ritual-label">Manifest bar — say “aamiin” on each wish</p>
+        <p class="manifest-text" id="ritual-label" aria-live="polite">Manifest bar — say “aamiin” on each wish</p>
         <span class="manifest-count" id="manifest-count">0 / 8</span>
       </div>
       <div class="manifest-track" id="manifest-track" aria-hidden="true">
@@ -1273,7 +1289,9 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
     manifestCount.textContent = count + " / " + total;
 
     if (count === total) {
-      ritualLabel.textContent = "All " + total + " wishes manifested — aamiin.";
+      ritualLabel.textContent = "All " + total + " wishes prayed — aamiin.";
+    } else if (count > 0) {
+      ritualLabel.textContent = count + " of " + total + " wishes prayed — keep going";
     } else {
       ritualLabel.textContent = "Manifest bar — say “aamiin” on each wish";
     }
@@ -1289,6 +1307,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
       pill.classList.toggle("prayed", prayed[idx]);
       pill.classList.toggle("current", idx === activeWish);
       pill.setAttribute("aria-current", idx === activeWish ? "step" : "false");
+      pill.setAttribute("aria-label", "Wish " + (idx + 1) + " of " + total + ": " + wishes[idx][0] + (prayed[idx] ? " (prayed)" : ""));
     });
   }
 
@@ -1354,12 +1373,12 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 
   prevWishBtn.addEventListener("click", function(){
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
-    if (activeWish > 0) { activeWish--; renderWish(true); }
+    if (activeWish > 0) { activeWish--; renderWish(true, activeWish === 0); }
   });
 
   nextWishBtn.addEventListener("click", function(){
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
-    if (activeWish < total - 1) { activeWish++; renderWish(true); }
+    if (activeWish < total - 1) { activeWish++; renderWish(true, activeWish === total - 1); }
   });
 
   openBtn.addEventListener("click", function(){
