@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="A personal birthday card with a letter, eight wishes, and a little bouquet for January 7, 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -70,7 +70,7 @@ body{
     radial-gradient(ellipse 80% 55% at 50% 35%, var(--halo), transparent 72%),
     var(--bg);
   color:var(--ink);
-  font-family:Inter,"Helvetica Neue",Arial,sans-serif;
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:1rem;
   line-height:1.68;
   overflow-x:clip;
@@ -192,8 +192,10 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   border-bottom:1px solid var(--rule);
 }
 .chapter-title{
-  font-size:.82rem;
-  letter-spacing:.04em;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-size:1.05rem;
+  letter-spacing:.02em;
   color:var(--olive-muted);
 }
 .chapter-pills{
@@ -319,7 +321,17 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   transform:translateY(10px);
   animation:rise .9s .28s cubic-bezier(.19,1,.22,1) forwards;
 }
-.cover-page h1 em{font-style:italic;font-weight:400;color:var(--olive)}
+.cover-page .dedication{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-size:1.12rem;
+  letter-spacing:.04em;
+  color:var(--olive-muted);
+  margin:0 0 8px;
+  opacity:0;
+  transform:translateY(8px);
+  animation:rise .9s .34s cubic-bezier(.19,1,.22,1) forwards;
+}
 .cover-page .date{
   color:var(--olive-muted);
   margin:0 0 24px;
@@ -368,6 +380,12 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   max-width:340px;
   margin:14px auto 0;
   position:relative;
+  transform-origin:top center;
+  transition:transform .65s cubic-bezier(.19,1,.22,1), margin-bottom .65s cubic-bezier(.19,1,.22,1);
+}
+.env-stage.opened{
+  transform:scale(.84);
+  margin-bottom:-28px;
 }
 .env-btn{
   display:block;
@@ -553,6 +571,58 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
   font-size:.86rem;
   line-height:1.5;
   color:var(--olive-muted);
+}
+
+/* Interactive 1-8 wish step pills */
+.wish-pills{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  margin:0 0 18px;
+}
+.wpill{
+  flex:1;
+  max-width:42px;
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:none;
+  border:0;
+  padding:0;
+  position:relative;
+}
+.wpill span{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:1px solid var(--edge);
+  background:var(--cotton);
+  font-size:.82rem;
+  font-variant-numeric:tabular-nums;
+  color:var(--olive-muted);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s cubic-bezier(.19,1,.22,1);
+}
+.wpill.prayed span{
+  background:var(--sage-soft);
+  border-color:var(--sage);
+  color:var(--olive);
+}
+.wpill.current span{
+  border-color:var(--olive);
+  color:var(--olive);
+  font-weight:500;
+  transform:scale(1.08);
+  box-shadow:0 2px 8px rgba(78,88,67,.12);
+}
+.wpill.prayed.current span{
+  background:var(--olive);
+  border-color:var(--olive);
+  color:var(--btn-ink);
 }
 
 /* Single focused keepsake card */
@@ -856,7 +926,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){
   .page,.cover-page .btn,.env-btn,.env-slip-svg,.env-flap-wrap,.env-seal,.paperwrap,.letter-sheet,.letter-sheet::before,.deck-card,.deck-card::before,.amin,.manifest-fill,.bq-img,.bq-bob,.bq-halo,.bq-sprig,.cover-lily .tep,.cover-lily .stamens,.ch-pip,#letter-actions{transition:none!important}
   .cover-page .kick,.cover-lily,.cover-stem,.cover-leaf-l,.cover-leaf-r,.cover-page h1,.cover-page .date,.cover-page .btn,.mote,.bq-mote,.paperwrap.open .letter-sheet p,.amin.pulse::after,.manifest-track.done::after,#to-bouquet,.bq-stage.bloom .bq-bob,.bq-stage.bloom .bq-sprig-l,.bq-stage.bloom .bq-sprig-r{animation:none!important}
-  .cover-page .kick,.cover-lily,.cover-leaf-l,.cover-leaf-r,.cover-page h1,.cover-page .date,.cover-page .btn,.paperwrap.open .letter-sheet,.paperwrap.open .letter-sheet p,#letter-actions.ready,.bq-stage.bloom .bq-img,.bq-stage.bloom .bq-halo,.bq-stage.bloom .bq-sprig-l,.bq-stage.bloom .bq-sprig-r{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important}
+  .cover-page .kick,.cover-lily,.cover-leaf-l,.cover-leaf-r,.cover-page h1,.cover-page .dedication,.cover-page .date,.cover-page .btn,.paperwrap.open .letter-sheet,.paperwrap.open .letter-sheet p,#letter-actions.ready,.bq-stage.bloom .bq-img,.bq-stage.bloom .bq-halo,.bq-stage.bloom .bq-sprig-l,.bq-stage.bloom .bq-sprig-r{opacity:1!important;transform:none!important;clip-path:none!important;-webkit-clip-path:none!important}
   .cover-stem{stroke-dashoffset:0!important}
   .paperwrap.open .letter-sheet::before{transform:scaleY(1)!important}
   .mote,.bq-mote{display:none!important}
@@ -923,7 +993,8 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
         </g>
       </svg>
     </div>
-    <h1 id="t-cover">Happy <em>24th</em><br>Birthday, Sabila!</h1>
+    <h1 id="t-cover">Happy 24th<br>Birthday, Sabila!</h1>
+    <p class="dedication">For Dhea Sabila Zein</p>
     <p class="date">January 7, 2027</p>
     <button class="btn" id="open" type="button">Open your birthday card</button>
   </section>
@@ -1009,6 +1080,8 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
       <p class="manifest-desc">Each “aamiin” fills your manifest bar a little more — once it’s full, your bouquet will be ready to unwrap.</p>
     </div>
 
+    <div class="wish-pills" id="wish-pills" aria-label="Jump to wish"></div>
+
     <article class="deck-card" id="deck-card" aria-live="polite">
       <div class="deck-inner">
         <p class="deck-step" id="deck-step">Wish 1 of 8</p>
@@ -1047,7 +1120,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
     </div>
 
     <div class="page-head" style="text-align:center;margin-bottom:8px">
-      <h2 id="t-flower" tabindex="-1">A little flower for you</h2>
+      <h2 id="t-flower" tabindex="-1">A bouquet for you</h2>
     </div>
 
     <div class="bq-stage" id="bq-stage">
@@ -1115,6 +1188,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
       manifestFill = document.getElementById("manifest-fill"),
       manifestCount = document.getElementById("manifest-count"),
       ritualLabel = document.getElementById("ritual-label"),
+      wishPillsBox = document.getElementById("wish-pills"),
       deckCard = document.getElementById("deck-card"),
       deckStep = document.getElementById("deck-step"),
       deckTitle = document.getElementById("deck-title"),
@@ -1138,9 +1212,29 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 
   var total = wishes.length;
   var prayed = new Array(total).fill(false);
+  var pillEls = [];
   var activeWish = 0;
   var bouquetUnlocked = false;
   var advanceTimer = null;
+
+  wishes.forEach(function(w, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "wpill";
+    b.setAttribute("aria-label", "Wish " + (i + 1) + ": " + w[0]);
+    var sp = document.createElement("span");
+    sp.textContent = String(i + 1);
+    b.appendChild(sp);
+    b.addEventListener("click", function(){
+      if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+      if (i !== activeWish) {
+        activeWish = i;
+        renderWish(true, true);
+      }
+    });
+    wishPillsBox.appendChild(b);
+    pillEls.push(b);
+  });
 
   function goToPage(idx, focusTarget){
     if (idx === currentPage) return;
@@ -1192,6 +1286,11 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
       deckWait.hidden = false;
       toBouquetBtn.hidden = true;
     }
+    pillEls.forEach(function(pill, idx){
+      pill.classList.toggle("prayed", prayed[idx]);
+      pill.classList.toggle("current", idx === activeWish);
+      pill.setAttribute("aria-current", idx === activeWish ? "step" : "false");
+    });
   }
 
   function renderWish(animate, focusTitle){
@@ -1204,6 +1303,11 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
       deckAmin.setAttribute("aria-pressed", String(isPrayed));
       prevWishBtn.disabled = activeWish === 0;
       nextWishBtn.disabled = activeWish === total - 1;
+      pillEls.forEach(function(pill, idx){
+        pill.classList.toggle("prayed", prayed[idx]);
+        pill.classList.toggle("current", idx === activeWish);
+        pill.setAttribute("aria-current", idx === activeWish ? "step" : "false");
+      });
       if (focusTitle) deckTitle.focus({preventScroll: true});
     };
 
@@ -1271,6 +1375,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
     var o = env.getAttribute("aria-expanded") !== "true";
     env.setAttribute("aria-expanded", String(o));
     env.classList.toggle("open", o);
+    env.parentNode.classList.toggle("opened", o);
     setPanelOpen(pw, o);
     if (o) {
       letterActions.classList.add("ready");
@@ -1312,6 +1417,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
     openBtn.disabled = false;
     env.setAttribute("aria-expanded", "false");
     env.classList.remove("open");
+    env.parentNode.classList.remove("opened");
     setPanelOpen(pw, false);
     letterActions.classList.remove("ready");
     toWishesBtn.setAttribute("tabindex", "-1");
